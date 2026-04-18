@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroSync Pro | Clinical Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+<div class="siren-overlay" id="sirenLayer">
+  <div class="alert-panel">
+    <h1 style="color: var(--red); margin-bottom: 10px;">PROTOCOLO SOS</h1>
+    <p>Notificando rede de apoio em...</p>
+    <div id="sosTimer" style="font-size: 48px; font-weight: 800; margin: 20px 0;">4</div>
+    <button class="btn-new" id="btnAbortarSiren" style="background: var(--red); color: white; border: none;">Abortar</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h2><div class="dot" id="headerDot"></div> NeuroSync</h2>
+    <span id="clock">00:00:00</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Biometria <span class="trend-label" id="aiTrend">Analisando...</span></h3>
+      <div class="input-group">
+        <label>BPM <span id="bpmVal">80</span></label>
+        <input type="range" id="bpm" min="40" max="180" value="80">
+      </div>
+      <div class="input-group">
+        <label>HRV (ms) <span id="hrvVal">60</span></label>
+        <input type="range" id="hrv" min="10" max="100" value="60">
+      </div>
+      <div class="input-group">
+        <label>Tela (h) <span id="telaVal">1.0h</span></label>
+        <input type="range" id="tela" min="0" max="10" value="1" step="0.5">
+      </div>
+      <div class="toggle-box">
+        <span style="font-size: 13px; font-weight: 600;">Troca rápida de apps</span>
+        <input type="checkbox" id="troca">
+      </div>
+    </div>
+
+    <div class="card score">
+      <h3>Risco de Sobrecarga</h3>
+      <div class="circle" id="circle">
+        <div class="circle-inner">
+          <span id="scoreDisplay">0</span>
+          <small>SCORE</small>
+        </div>
+      </div>
+      <h2 id="statusTxt" style="font-size: 22px;">Estável</h2>
+      <p id="descTxt" style="font-size: 12px; color: #94a3b8; margin-top: 5px;">Sistema em equilíbrio</p>
+    </div>
+
+    <div class="card">
+      <h3>Diário Clínico</h3>
+      <div class="action-buttons">
+        <button class="btn-new" id="btnAnotar">📝 Anotar</button>
+        <button class="btn-export" id="btnExportar">📥 Relatório</button>
+      </div>
+      <div class="sos-container">
+        <button class="btn-sos" id="sosBtn">SOS</button>
+      </div>
+      <div class="log" id="logsContainer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalDiario">
+  <div class="modal-prancheta">
+    <h3 style="margin-bottom: 5px;">FICHA DE REGISTRO</h3>
+    <p id="dataPrancheta" style="font-size: 11px; color: #64748b; margin-bottom: 15px; font-family: 'Courier New';"></p>
+    <textarea id="textoDiario" placeholder="Descreva o que sente..."></textarea>
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+      <button class="btn-new" id="btnCancelarDiario" style="background: #e2e8f0; color: #475569; border: none;">Cancelar</button>
+      <button class="btn-new" id="btnSalvarDiario" style="background: var(--primary); color: white; border: none;">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalSosSuccess">
+  <div class="alert-panel" style="background: var(--card); border-color: var(--green);">
+    <h2 style="color: var(--green);">ALERTA ENVIADO</h2>
+    <p style="margin: 15px 0;">Sua rede de apoio foi notificada com sucesso.</p>
+    <button class="btn-export" id="btnFecharAlertaSucesso" style="background: var(--green); color: black;">Fechar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalBreathe" style="background: rgba(2, 6, 23, 0.98); z-index: 3000;">
+  <div style="text-align:center">
+    <h1 id="breatheTxt" style="font-size: 40px; font-weight: 300; margin-bottom: 50px;">Prepare...</h1>
+    <div id="breatheCircle" style="width: 150px; height: 150px; border-radius: 50%; border: 2px solid var(--primary); margin: 0 auto; transition: 4s linear;"></div>
+    <button class="btn-new" id="btnEncerrarBreathe" style="margin-top: 60px; border-radius: 30px; width: auto; padding: 10px 40px;">Encerrar</button>
+  </div>
+</div>
+
+<script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
